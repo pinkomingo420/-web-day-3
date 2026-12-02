@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Interactive Drumset</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 30px 20px;
+            background-color: #e9f0f7;
+            color: #172033;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            transition: background-color 0.3s;
+        }
+
+        h1 { margin-bottom: 8px; }
+
+        .instructions { margin: 0 auto 24px; }
+
+        .drums {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 16px;
+            max-width: 900px;
+            margin: 0 auto 24px;
+        }
+
+        .drum {
+            padding: 14px;
+            border: 2px solid #c4d0de;
+            border-radius: 14px;
+            background: white;
+            color: #172033;
+            font: inherit;
+            cursor: pointer;
+            box-shadow: 0 4px 10px #17203318;
+        }
+
+        .drum:hover, .drum:focus { border-color: #3676c8; }
+        .drum:active { transform: scale(0.97); }
+
+        .drum img {
+            display: block;
+            width: 100%;
+            height: 120px;
+            object-fit: contain;
+            margin: 0 auto 8px;
+        }
+
+        .key { color: #546274; font-size: 0.9rem; }
+
+        #colorButton {
+            padding: 12px 18px;
+            border: 0;
+            border-radius: 8px;
+            background: #253b59;
+            color: white;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <h1>My Interactive Drumset</h1>
+    <p class="instructions">Click a drum or press its key to play a sound.</p>
+
+    <main class="drums">
+        <button class="drum" data-key="a" aria-label="Play kick drum">
+            <img src="assets/images/kick.png" alt="Kick drum">
+            <strong>Kick</strong><br><span class="key">Key: A</span>
+        </button>
+        <button class="drum" data-key="s" aria-label="Play snare drum">
+            <img src="assets/images/snare.png" alt="Snare drum">
+            <strong>Snare</strong><br><span class="key">Key: S</span>
+        </button>
+        <button class="drum" data-key="d" aria-label="Play tom 1">
+            <img src="assets/images/tom1.png" alt="Tom drum 1">
+            <strong>Tom 1</strong><br><span class="key">Key: D</span>
+        </button>
+        <button class="drum" data-key="f" aria-label="Play tom 2">
+            <img src="assets/images/tom2.png" alt="Tom drum 2">
+            <strong>Tom 2</strong><br><span class="key">Key: F</span>
+        </button>
+        <button class="drum" data-key="j" aria-label="Play tom 3">
+            <img src="assets/images/tom3.png" alt="Tom drum 3">
+            <strong>Tom 3</strong><br><span class="key">Key: J</span>
+        </button>
+        <button class="drum" data-key="k" aria-label="Play tom 4">
+            <img src="assets/images/tom4.png" alt="Tom drum 4">
+            <strong>Tom 4</strong><br><span class="key">Key: K</span>
+        </button>
+        <button class="drum" data-key="l" aria-label="Play crash cymbal">
+            <img src="assets/images/crash.png" alt="Crash cymbal">
+            <strong>Crash</strong><br><span class="key">Key: L</span>
+        </button>
+    </main>
+
+    <button id="colorButton" type="button">Change Page Color</button>
+
+    <script>
+        // Each drum uses its matching image name and sound file name.
+        const drums = [
+            { key: "a", sound: "kick-bass.mp3" },
+            { key: "s", sound: "snare.mp3" },
+            { key: "d", sound: "tom-1.mp3" },
+            { key: "f", sound: "tom-2.mp3" },
+            { key: "j", sound: "tom-3.mp3" },
+            { key: "k", sound: "tom-4.mp3" },
+            { key: "l", sound: "crash.mp3" }
+        ];
+
+        function playDrum(soundFile) {
+            const sound = new Audio("assets/sounds/" + soundFile);
+            sound.play();
+        }
+
+        // Add one click listener to each of the seven drum buttons.
+        const drumButtons = document.querySelectorAll(".drum");
+        drumButtons.forEach(function (button, index) {
+            button.addEventListener("click", function () {
+                playDrum(drums[index].sound);
+            });
+        });
+
+        // Keyboard shortcuts: A, S, D, F, J, K, and L.
+        document.addEventListener("keydown", function (event) {
+            const pressedKey = event.key.toLowerCase();
+            const drum = drums.find(function (item) {
+                return item.key === pressedKey;
+            });
+            if (drum) {
+                playDrum(drum.sound);
+            }
+        });
+
+        // Change the page background each time the color button is clicked.
+        const colors = ["#e9f0f7", "#fce4d6", "#e5f4e3", "#eee5fa", "#fff4c2"];
+        let colorIndex = 0;
+        document.getElementById("colorButton").addEventListener("click", function () {
+            colorIndex = (colorIndex + 1) % colors.length;
+            document.body.style.backgroundColor = colors[colorIndex];
+        });
+    </script>
+</body>
+</html>
